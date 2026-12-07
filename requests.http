@@ -1,0 +1,54 @@
+@baseURL = http://localhost:3000/task
+
+### Get all tasks
+GET {{baseURL}}
+
+### Get a task
+GET {{baseURL}}/1
+
+### Create a task (pending)
+POST {{baseURL}}
+Content-Type: application/json
+
+{
+    "title": "Learn NestJS (pending)",
+    "description": "Sheesh!",
+    "status": "pending"
+}
+
+### Create a task (in-progress)
+POST {{baseURL}}
+Content-Type: application/json
+
+{
+    "title": "Learn NestJS (in-progress)",
+    "description": "Sheesh!",
+    "status": "in-progress"
+}
+
+### Create a task (completed)
+POST {{baseURL}}
+Content-Type: application/json
+
+{
+    "title": "Learn NestJS (completed)",
+    "description": "Sheesh!",
+    "status": "completed"
+}
+
+### Udpate a task
+PATCH {{baseURL}}/1
+Content-Type: application/json
+
+{
+    "title": "Learn NestJS"
+}
+
+### Archive a task
+PATCH {{baseURL}}/1/archive
+
+### Restore a task
+PATCH {{baseURL}}/1/restore
+
+### Delete a task (permanently hide)
+DELETE  {{baseURL}}/1/delete
