@@ -1,5 +1,11 @@
-import { ObjectLiteral, Repository } from 'typeorm';
-import { PaginationOptions, PaginationResult } from '../interfaces/pagination.interface.js';
+import {
+  ObjectLiteral,
+  Repository
+} from 'typeorm';
+import {
+  PaginationOptions,
+  PaginationResult
+} from '../interfaces/pagination.interface.js';
 
 export async function findPaginated<T extends ObjectLiteral>(
   repository: Repository<T>,

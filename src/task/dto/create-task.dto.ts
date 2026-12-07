@@ -1,4 +1,9 @@
-import { IsEnum, IsNotEmpty, IsOptional, IsString } from "class-validator";
+import {
+    IsEnum,
+    IsNotEmpty,
+    IsOptional,
+    IsString
+} from "class-validator";
 import { TaskStatus } from "../enums/task-status.enum.js";
 
 export class CreateTaskDto {

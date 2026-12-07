@@ -1,9 +1,18 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException
+} from '@nestjs/common';
 import { CreateTaskDto } from './dto/create-task.dto.js';
 import { UpdateTaskDto } from './dto/update-task.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Task } from './entities/task.entity.js';
-import { IsNull, Like, Not, Repository } from 'typeorm';
+import {
+  IsNull,
+  Like,
+  Not,
+  Repository
+} from 'typeorm';
 import { TaskStatus } from './enums/task-status.enum.js';
 import { PaginationResult } from '../common/interfaces/pagination.interface.js';
 import { findPaginated } from '../common/helpers/pagination.helper.js';
@@ -24,9 +33,9 @@ export class TaskService {
     search?: string,
     status?: TaskStatus,
     archived?: boolean,
-    page: number = 1,
-    limit: number = 10,
-    sortOrder: 'ASC' | 'DESC' = 'DESC',
+    page?: number,
+    limit?: number,
+    sortOrder?: 'ASC' | 'DESC',
   ): Promise<PaginationResult<Task>> {
     const keyword = search?.trim();
     const where = [

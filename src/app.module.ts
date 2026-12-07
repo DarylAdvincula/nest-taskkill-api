@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { TaskModule } from './task/task.module.js';
+import { UserModule } from './user/user.module.js';
 
 @Module({
   imports: [
@@ -11,6 +12,7 @@ import { TaskModule } from './task/task.module.js';
       synchronize: false,
     }),
     TaskModule,
+    UserModule,
   ],
 })
 export class AppModule {}

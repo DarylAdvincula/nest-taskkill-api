@@ -1,11 +1,15 @@
-import { FindManyOptions, FindOptionsOrder } from 'typeorm';
+import {
+    FindManyOptions,
+    FindOptionsOrder,
+    ObjectLiteral,
+} from 'typeorm';
 
-export interface PaginationOptions<T> {
+export interface PaginationOptions<T extends ObjectLiteral> {
     page?: number;
     limit?: number;
-    sortOrder?: FindOptionsOrder<T> | undefined;
     maxLimit?: number;
-    queryOptions?: FindManyOptions<T> | undefined
+    sortOrder?: FindOptionsOrder<T>;
+    queryOptions?: FindManyOptions<T>;
 }
 
 export interface PaginationResult<T> {
