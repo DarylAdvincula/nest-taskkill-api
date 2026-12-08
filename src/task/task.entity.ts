@@ -6,7 +6,7 @@ import {
     UpdateDateColumn,
     DeleteDateColumn,
 } from 'typeorm';
-import { TaskStatus } from '../enums/task-status.enum.js';
+import { TaskStatus } from './task.enums.js';
 
 @Entity('tasks')
 export class Task {

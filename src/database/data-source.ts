@@ -1,5 +1,5 @@
 import { DataSource } from 'typeorm';
-import { Task } from '../task/entities/task.entity.js';
+import { Task } from '../task/task.entity.js';
 
 export default new DataSource({
     type: 'better-sqlite3',

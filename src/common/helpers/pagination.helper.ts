@@ -5,7 +5,7 @@ import {
 import {
   PaginationOptions,
   PaginationResult
-} from '../interfaces/pagination.interface.js';
+} from '../interfaces/pagination.interfaces.js';
 
 export async function findPaginated<T extends ObjectLiteral>(
   repository: Repository<T>,
@@ -13,7 +13,6 @@ export async function findPaginated<T extends ObjectLiteral>(
     page = 1,
     limit = 10,
     maxLimit = 100,
-    sortOptions,
     queryOptions,
   }: PaginationOptions<T> = {},
 ): Promise<PaginationResult<T>> {
@@ -24,7 +23,6 @@ export async function findPaginated<T extends ObjectLiteral>(
     ...queryOptions,
     skip,
     take,
-    order: sortOptions ?? queryOptions?.order,
   });
   const totalPages = Math.ceil(total / take);
   return {
@@ -33,7 +31,7 @@ export async function findPaginated<T extends ObjectLiteral>(
     limit: take,
     totalPages,
     total,
-    hasNextPage: page < totalPages,
-    hasPrevPage: page > 1,
+    hasNextPage: finalPage < totalPages,
+    hasPrevPage: finalPage > 1,
   };
 }

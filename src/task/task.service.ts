@@ -6,18 +6,15 @@ import {
 import { CreateTaskDto } from './dto/create-task.dto.js';
 import { UpdateTaskDto } from './dto/update-task.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
-import { Task } from './entities/task.entity.js';
+import { Task } from './task.entity.js';
 import {
-  FindOptionsOrder,
   FindOptionsWhere,
   ILike,
   IsNull,
-  Like,
   Not,
   Repository
 } from 'typeorm';
-import { TaskStatus } from './enums/task-status.enum.js';
-import { PaginationResult } from '../common/interfaces/pagination.interface.js';
+import { PaginationResult } from '../common/interfaces/pagination.interfaces.js';
 import { findPaginated } from '../common/helpers/pagination.helper.js';
 import { QueryTaskDto } from './dto/query-task.dto.js';
 import { escapeLike } from '../common/helpers/escaping.helper.js';
@@ -47,14 +44,15 @@ export class TaskService {
         { ...base, description: ILike(`%${escapeLike(search)}%`) },
       ]
       : [base];
-    const sortOptions: FindOptionsOrder<Task> = { [sortBy]: order, id: SortOrder.ASC };
     return findPaginated<Task>(
       this.taskRepository,
       {
         page,
         limit,
-        sortOptions,
-        queryOptions: { where },
+        queryOptions: {
+          where,
+          order: { [sortBy]: order, id: SortOrder.ASC }
+        }
       }
     );
   }
