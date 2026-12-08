@@ -8,14 +8,11 @@ import {
   Delete,
   ParseIntPipe,
   Query,
-  ParseBoolPipe,
-  ParseEnumPipe,
-  DefaultValuePipe
 } from '@nestjs/common';
 import { TaskService } from './task.service.js';
 import { CreateTaskDto } from './dto/create-task.dto.js';
 import { UpdateTaskDto } from './dto/update-task.dto.js';
-import { TaskStatus } from './enums/task-status.enum.js';
+import { QueryTaskDto } from './dto/query-task.dto.js';
 
 @Controller('task')
 export class TaskController {
@@ -27,33 +24,8 @@ export class TaskController {
   }
 
   @Get()
-  findAll(
-    @Query('search')
-    search?: string,
-
-    @Query('status', new ParseEnumPipe(TaskStatus, { optional: true }))
-    status?: TaskStatus,
-
-    @Query('archived', new DefaultValuePipe(false), ParseBoolPipe)
-    archived: boolean = false,
-
-    @Query('page', new DefaultValuePipe(1), ParseIntPipe)
-    page: number = 1,
-
-    @Query('limit', new DefaultValuePipe(10), ParseIntPipe)
-    limit: number = 10,
-
-    @Query('sortOrder', new DefaultValuePipe('DESC'))
-    sortOrder: 'ASC' | 'DESC' = 'DESC',
-  ) {
-    return this.taskService.findAll(
-      search,
-      status,
-      archived,
-      page,
-      limit,
-      sortOrder,
-    );
+  findAll(@Query() query: QueryTaskDto) {
+    return this.taskService.findAll(query);
   }
 
   @Get(':id')

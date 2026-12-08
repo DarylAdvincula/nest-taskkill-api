@@ -1,7 +1,7 @@
 @baseURL = http://localhost:3000/task
 
 ### Get all tasks
-GET {{baseURL}}?page=1&limit=1
+GET {{baseURL}}?archived=0&page=1&limit=3
 
 ### Get a task
 GET {{baseURL}}/1

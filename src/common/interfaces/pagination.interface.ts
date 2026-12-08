@@ -8,7 +8,7 @@ export interface PaginationOptions<T extends ObjectLiteral> {
     page?: number;
     limit?: number;
     maxLimit?: number;
-    sortOrder?: FindOptionsOrder<T>;
+    sortOptions?: FindOptionsOrder<T>;
     queryOptions?: FindManyOptions<T>;
 }
 
@@ -18,4 +18,6 @@ export interface PaginationResult<T> {
     page: number;
     limit: number;
     totalPages: number;
+    hasNextPage: boolean;
+    hasPrevPage: boolean;
 }

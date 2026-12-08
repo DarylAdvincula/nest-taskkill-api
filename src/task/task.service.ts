@@ -8,6 +8,9 @@ import { UpdateTaskDto } from './dto/update-task.dto.js';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Task } from './entities/task.entity.js';
 import {
+  FindOptionsOrder,
+  FindOptionsWhere,
+  ILike,
   IsNull,
   Like,
   Not,
@@ -16,6 +19,9 @@ import {
 import { TaskStatus } from './enums/task-status.enum.js';
 import { PaginationResult } from '../common/interfaces/pagination.interface.js';
 import { findPaginated } from '../common/helpers/pagination.helper.js';
+import { QueryTaskDto } from './dto/query-task.dto.js';
+import { escapeLike } from '../common/helpers/escaping.helper.js';
+import { SortOrder } from '../common/enums/sort-order.enum.js';
 
 @Injectable()
 export class TaskService {
@@ -29,36 +35,26 @@ export class TaskService {
     return this.taskRepository.save(task);
   }
 
-  async findAll(
-    search?: string,
-    status?: TaskStatus,
-    archived?: boolean,
-    page?: number,
-    limit?: number,
-    sortOrder?: 'ASC' | 'DESC',
-  ): Promise<PaginationResult<Task>> {
-    const keyword = search?.trim();
-    const where = [
-      {
-        ...(keyword ? { title: Like(`%${keyword}%`) } : {}),
-        ...(status ? { status } : {}),
-        ...(archived !== null ? { archivedAt: archived ? Not(IsNull()) : IsNull() } : {}),
-        deletedAt: IsNull(),
-      },
-      {
-        ...(keyword ? { description: Like(`%${keyword}%`) } : {}),
-        ...(status ? { status } : {}),
-        ...(archived !== null ? { archivedAt: archived ? Not(IsNull()) : IsNull() } : {}),
-        deletedAt: IsNull(),
-      },
-    ];
+  async findAll(query: QueryTaskDto): Promise<PaginationResult<Task>> {
+    const { search, status, archived, sortBy, order, page, limit } = query;
+    const base: FindOptionsWhere<Task> = {
+      archivedAt: archived ? Not(IsNull()) : IsNull(),
+      ...(status && { status }),
+    };
+    const where: FindOptionsWhere<Task>[] = search
+      ? [
+        { ...base, title: ILike(`%${escapeLike(search)}%`) },
+        { ...base, description: ILike(`%${escapeLike(search)}%`) },
+      ]
+      : [base];
+    const sortOptions: FindOptionsOrder<Task> = { [sortBy]: order, id: SortOrder.ASC };
     return findPaginated<Task>(
       this.taskRepository,
       {
         page,
         limit,
-        sortOrder: { createdAt: sortOrder },
-        queryOptions: { where }
+        sortOptions,
+        queryOptions: { where },
       }
     );
   }

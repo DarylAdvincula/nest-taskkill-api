@@ -13,7 +13,7 @@ export async function findPaginated<T extends ObjectLiteral>(
     page = 1,
     limit = 10,
     maxLimit = 100,
-    sortOrder,
+    sortOptions,
     queryOptions,
   }: PaginationOptions<T> = {},
 ): Promise<PaginationResult<T>> {
@@ -24,14 +24,16 @@ export async function findPaginated<T extends ObjectLiteral>(
     ...queryOptions,
     skip,
     take,
-    order: sortOrder ?? queryOptions?.order,
+    order: sortOptions ?? queryOptions?.order,
   });
-
+  const totalPages = Math.ceil(total / take);
   return {
     data,
     page: finalPage,
     limit: take,
-    totalPages: Math.ceil(total / take),
+    totalPages,
     total,
+    hasNextPage: page < totalPages,
+    hasPrevPage: page > 1,
   };
 }
