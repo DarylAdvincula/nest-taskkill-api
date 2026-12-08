@@ -17,7 +17,7 @@ import {
 import { PaginationResult } from '../common/interfaces/pagination.interfaces.js';
 import { findPaginated } from '../common/helpers/pagination.helper.js';
 import { QueryTaskDto } from './dto/query-task.dto.js';
-import { escapeLike } from '../common/helpers/escaping.helper.js';
+import { escapedLike } from '../common/helpers/escaping.helper.js';
 import { SortOrder } from '../common/enums/sort-order.enum.js';
 
 @Injectable()
@@ -40,8 +40,8 @@ export class TaskService {
     };
     const where: FindOptionsWhere<Task>[] = search
       ? [
-        { ...base, title: ILike(`%${escapeLike(search)}%`) },
-        { ...base, description: ILike(`%${escapeLike(search)}%`) },
+        { ...base, title: escapedLike(search) },
+        { ...base, description: escapedLike(search) },
       ]
       : [base];
     return findPaginated<Task>(
