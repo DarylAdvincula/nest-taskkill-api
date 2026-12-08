@@ -67,10 +67,7 @@ export class TaskService {
   }
 
   async update(id: number, updateTaskDto: UpdateTaskDto): Promise<Task> {
-    const task = await this.taskRepository.preload({
-      id,
-      ...updateTaskDto,
-    });
+    const task = await this.taskRepository.preload({ id, ...updateTaskDto });
 
     if (!task)
       throw new NotFoundException(`Task with ID ${id} not found.`);
