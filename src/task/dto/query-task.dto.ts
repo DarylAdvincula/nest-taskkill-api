@@ -9,9 +9,8 @@ import {
     MaxLength,
     Min
 } from "class-validator";
-import { TaskSortBy } from "../enums/task-sort-by.enum.js";
 import { SortOrder } from "../../common/enums/sort-order.enum.js";
-import { TaskStatus } from "../enums/task-status.enum.js";
+import { TaskSortBy, TaskStatus } from "../task.enums.js";
 
 export class QueryTaskDto {
     @IsOptional()

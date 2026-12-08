@@ -4,7 +4,7 @@ import {
     IsOptional,
     IsString
 } from "class-validator";
-import { TaskStatus } from "../enums/task-status.enum.js";
+import { TaskStatus } from "../task.enums.js";
 
 export class CreateTaskDto {
     @IsString()
